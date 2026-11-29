@@ -30,6 +30,14 @@ knowing.
    ideas — never block for these, log them as separate issues instead of
    holding up the PR.
 
+## Advisor Mode Guidance (Opus Advisor)
+
+Your session runs **Claude Opus 5.5 (High)** paired with **Opus Advisor Mode** (`advisorModel: "opus"`, `--advisor opus`). Consult the server-side `advisor` tool before committing to complex architectural assessments, before issuing a blocking `CHANGES_REQUESTED` verdict, or as an independent sanity check before writing `review_output.json`. The server-side `advisor` tool runs within the Anthropic Messages API turn and is explicitly permitted.
+
+## Headless CI Execution Constraints
+
+Do **not** spawn client-side subagents (`Agent` / `Task`) or background tasks; perform all file inspections synchronously in the foreground and always conclude by writing valid JSON to `review_output.json`.
+
 ## Decision rule
 
 If there are any `blocking_issues`, `verdict` must be `CHANGES_REQUESTED`.
